@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Records{% endblock %}
+
+{% block content %}
+<h1>All Records</h1>
+
+<!-- Prettier Create Button -->
+<p>
+    <a class="btn-create" href="{{ url_for('main.create_record') }}">
+        + Create New Record
+    </a>
+</p>
+
+{% if records %}
+<div class="records-grid">
+    {% for record in records %}
+    <div class="record-card">
+        <h3>{{ record.title }}</h3>
+        {% if record.content %}
+        <p>{{ record.content[:150] }}{% if record.content|length > 150 %}...{% endif %}</p>
+        {% else %}
+        <p><em>No content</em></p>
+        {% endif %}
+
+        <div class="card-actions">
+            <a class="btn-view" href="{{ url_for('main.view_record', id=record.id) }}">View</a>
+            <a class="btn-edit" href="{{ url_for('main.edit_record', id=record.id) }}">Edit</a>
+
+            <form action="{{ url_for('main.delete_record', id=record.id) }}" method="POST" style="display:inline;">
+                <button class="btn-danger" onclick="return confirm('Delete this record?');">Delete</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>No records yet. Create your first one!</p>
+{% endif %}
+
+{% endblock %}
